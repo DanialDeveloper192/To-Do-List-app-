@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do list</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        .main {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(135deg, #153677, #4e085f);
+            padding-top: 150px ;
+        }
+        .container {
+            width: 30vw;
+            padding: 20px 30px;
+            margin: 0 auto;
+            border: none;
+            background-color: #fff;
+            border-radius: 10px;
+        }
+        .container h1 {
+            display: flex;
+            align-items: center;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .container h1 img {
+            height: 30px;
+            width: 30px;
+            margin-left: 10px;
+        }
+        .input {
+            padding-right: .4px;
+            background: #edeef0;
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 17px;
+        }
+        .input input {
+            padding: 12px 10px;
+            border-radius: 40px;
+            border: none;
+            outline: none;
+            background: transparent;
+        }
+        .input .btn {
+            border-radius: 40px;
+            padding: 10px 25px;
+            border: none;
+            background: #ff5945;
+            color: #fff;
+        }
+    
+        ul li {
+            font-size: 20px;
+            position: relative;
+            list-style: none;
+            padding-left: 40px;
+            padding-bottom: 10PX;
+            cursor: pointer;
+        }
+        ul li::before{
+            position: absolute;
+            content: '';
+            height: 22px;
+            width: 22px;
+            background-image: url(images/unchecked.png);
+            background-size: cover;
+            background-position: center;
+            border-radius: 50%;
+            left: 8px;
+        }
+        ul li.checked {
+            color: #555;
+            text-decoration: line-through;
+        }
+        ul li.checked::before {
+            background-image: url(images/checked.png);
+        }
+        ul li span {
+            position: absolute;
+            right: 0px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+
+        @media screen and (max-width:750px){
+            .container {
+                width: 80vw;
+                padding: 10px;
+            }
+            .main {
+                padding-top: 50px;
+            }
+            .input input {
+                width: 90px;
+            }
+            .input .btn {
+                padding: 5px 15px;
+
+
+            }
+
+
+            
+        }
+
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="container">
+            <h1>To Do list  <img src="images/icon.png" alt=""></h1>
+            <div class="input">
+                <input type="text" placeholder="ADD Your Task" id="input-box">
+                <button class="btn" onclick="addTasks()">ADD</button>
+            </div>
+            <ul id="add-items">
+                <!--<li class="checked">Hello java</li>
+                <li>Hello javascript</li>
+                <li>Hello wordpree</li>
+            -->
+            </ul>
+        </div>
+
+    </div>
+
+
+
+    <script>
+        let addItems=document.getElementById("add-items");
+        let input=document.getElementById("input-box");
+
+        function addTasks(){
+            if(input.value === ""){
+                alert("Please Enter Your Tasks")
+            } else {
+                let li =document.createElement("li");
+                li.innerHTML=input.value;
+                addItems.appendChild(li)
+                let cancel=document.createElement("span");
+                cancel.innerHTML="X";
+                li.appendChild(cancel);
+            }
+            input.value="";
+        }
+
+        addItems.addEventListener("click",(e)=>{
+            if(e.target.tagName==="LI"){
+                e.target.classList.toggle("checked")
+            } else if (e.target.tagName === "SPAN"){
+                e.target.parentElement.remove();
+            }
+
+        },false);
+
+    </script>
+    
+</body>
+</html>
